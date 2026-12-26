@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asuka助手 · WPS 表格效率插件</title>
+<meta name="description" content="Asuka助手 3.1：95 项 WPS 表格效率功能，文本清洗、数据分析、财务审计、AI 工具箱，液态玻璃界面。">
+<style>
+:root{
+  --paper:#EEF8F8;--ink:#143038;--muted:#5b7a82;--tint:#8EDCE3;--accent:#069DAD;
+  --glass:rgba(255,255,255,.55);--line:rgba(6,157,173,.25);--glow:rgba(142,220,227,.55);
+}
+body.orange{
+  --paper:#FFF6EE;--ink:#3A2415;--muted:#8a6a52;--tint:#FFB37A;--accent:#E86A17;
+  --glass:rgba(255,255,255,.6);--line:rgba(232,106,23,.28);--glow:rgba(255,179,122,.6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--paper);color:var(--ink);transition:background .4s,color .4s;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);background:var(--glow);z-index:0;pointer-events:none;transition:background .4s}
+.b1{width:480px;height:480px;top:-160px;right:-120px}.b2{width:380px;height:380px;bottom:-140px;left:-120px}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-size:22px;font-weight:800;letter-spacing:.5px}
+.logo span{color:var(--accent)}
+.theme{display:flex;gap:8px}
+.theme button{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);color:var(--ink);
+  padding:8px 16px;border-radius:999px;cursor:pointer;font-size:14px;transition:.25s}
+.theme button.on{background:var(--tint);font-weight:700}
+.hero{text-align:center;padding:70px 0 50px}
+.badge{display:inline-block;padding:6px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--line);
+  backdrop-filter:blur(12px);font-size:13px;color:var(--muted)}
+h1{font-size:clamp(38px,7vw,64px);line-height:1.15;margin:22px 0 16px}
+h1 em{font-style:normal;color:var(--accent)}
+.sub{font-size:clamp(16px,2.6vw,20px);color:var(--muted);max-width:640px;margin:0 auto;line-height:1.7}
+.cta{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{padding:14px 34px;border-radius:999px;font-size:16px;font-weight:700;text-decoration:none;transition:.25s}
+.btn.main{background:var(--accent);color:#fff;box-shadow:0 10px 30px var(--glow)}
+.btn.main:hover{transform:translateY(-2px)}
+.btn.ghost{background:var(--glass);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(12px)}
+.stats{display:flex;gap:16px;justify-content:center;margin:54px 0 10px;flex-wrap:wrap}
+.stat{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);border-radius:20px;padding:22px 36px;text-align:center}
+.stat b{font-size:34px;color:var(--accent);display:block}
+.stat i{font-style:normal;color:var(--muted);font-size:14px}
+section{padding:56px 0 10px}
+h2{font-size:30px;margin-bottom:8px}
+.lead{color:var(--muted);margin-bottom:26px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);border-radius:20px;padding:22px;transition:.25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px var(--glow)}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14px;line-height:1.65}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--tint);margin-bottom:12px;font-weight:700}
+.search{width:100%;padding:16px 22px;border-radius:999px;border:1px solid var(--line);background:var(--glass);
+  backdrop-filter:blur(16px);font-size:16px;color:var(--ink);outline:none;margin-bottom:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:7px 16px;border-radius:999px;cursor:pointer;font-size:14px}
+.tabs button.on{background:var(--tint);font-weight:700}
+.feat h3{font-size:15px}.feat .where{font-size:12px;color:var(--accent);font-weight:700;margin-bottom:6px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);border-radius:20px;padding:24px}
+.step::before{counter-increment:s;content:counter(s);display:flex;width:34px;height:34px;border-radius:50%;
+  background:var(--accent);color:#fff;font-weight:800;align-items:center;justify-content:center;margin-bottom:14px}
+.step p{color:var(--muted);font-size:14px;line-height:1.7}
+code{background:var(--tint);padding:1px 7px;border-radius:6px;font-size:13px;word-break:break-all}
+footer{text-align:center;color:var(--muted);padding:70px 0 40px;font-size:14px;line-height:2}
+.empty{text-align:center;color:var(--muted);padding:40px 0;display:none}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="wrap">
+<nav>
+  <div class="logo">Asuka<span>助手</span></div>
+  <div class="theme">
+    <button id="tCyan" class="on" onclick="setTheme(false)">绫波青</button>
+    <button id="tOrange" onclick="setTheme(true)">明日香橙</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <span class="badge">WPS 表格插件 · 3.1 重写版</span>
+  <h1>表格里的麻烦事，<br><em>一键搞定。</em></h1>
+  <p class="sub">Asuka助手把 95 项常用表格操作装进 WPS 侧边栏：清洗文本、规范日期、查空值、拆价税、备份工作表……选中单元格，点一下就执行。</p>
+  <div class="cta">
+    <a class="btn main" href="#install">免费安装</a>
+    <a class="btn ghost" href="#features">看看全部功能</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>95</b><i>项功能</i></div>
+    <div class="stat"><b>12</b><i>个分类</i></div>
+    <div class="stat"><b>6</b><i>项 3.1 新增</i></div>
+    <div class="stat"><b>2</b><i>种液态玻璃配色</i></div>
+  </div>
+</header>
+
+<section>
+  <h2>3.1 新增</h2>
+  <p class="lead">这一版新加的 6 项，都是日常做表最容易卡住的地方。</p>
+  <div class="grid">
+    <div class="card"><span class="tag">数值录入</span><h3>日期规范化</h3><p>2026.12.26、2026年12月26日、20261226……各种写法统一成 yyyy-mm-dd。</p></div>
+    <div class="card"><span class="tag">数据分析</span><h3>未标注与空值检查</h3><p>一键统计每列空值和「未标注」有多少，还能高亮标出来，不漏项。</p></div>
+    <div class="card"><span class="tag">工作表</span><h3>备份当前工作表</h3><p>改表之前先点一下，自动复制一份带时间戳的备份，改错了也不怕。</p></div>
+    <div class="card"><span class="tag">视图</span><h3>一键打印设置</h3><p>A4、适宽一页、窄边距、重复标题行，打印前不用一项项调。</p></div>
+    <div class="card"><span class="tag">财务审计</span><h3>价税拆分</h3><p>选中含税金额，填税率，不含税金额和税额自动写到右侧两列。</p></div>
+    <div class="card"><span class="tag">高级文本处理</span><h3>多行合并为一行</h3><p>多行内容按分隔符合并成一行，自动去空、去重。</p></div>
+  </div>
+</section>
+
+<section id="features">
+  <h2>全部功能</h2>
+  <p class="lead">搜一下，或者按分类看。文本、数值、数据分析、财务、AI 工具箱、图片识别都在里面。</p>
+  <input class="search" id="q" placeholder="搜索功能…（如：大写、去重、身份证、日期）">
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="list"></div>
+  <div class="empty" id="empty">没找到这个功能，换个关键词试试。</div>
+</section>
+
+<section id="install">
+  <h2>安装方法</h2>
+  <p class="lead">适用于 Windows 版 WPS 表格，装一次，以后打开 WPS 就能用。</p>
+  <div class="steps">
+    <div class="step"><p>关闭 WPS，把插件文件夹 <code>ASUKA_GLASS_3.1</code> 复制到 <code>%AppData%\kingsoft\wps\jsaddons\</code></p></div>
+    <div class="step"><p>把原包的 <code>icons</code> 图标文件夹整体复制进 <code>ASUKA_GLASS_3.1</code> 里面。</p></div>
+    <div class="step"><p>打开 <code>jsaddons</code> 里的 <code>publish.xml</code>，把版本号改成 <code>3.1</code>。</p></div>
+    <div class="step"><p>重新打开 WPS 表格，点顶部「Asuka助手 → 打开助手」，面板出来就装好了。</p></div>
+  </div>
+</section>
+
+<footer>
+  Asuka助手 · asuka.dpdns.org<br>
+  配色：绫波青 / 明日香橙 · 在插件「设置 → 外观配色」里切换
+</footer>
+</div>
+<script>
+var FEATURES=[{"name": "删除空格/不可见字符", "tab": "文本处理", "group": "文本清洗", "tip": "按模式批量清理空格、不可见字符"}, {"name": "全角/半角转换", "tab": "文本处理", "group": "文本清洗", "tip": "全角与半角字符互相转换"}, {"name": "中英文标点互转", "tab": "文本处理", "group": "文本清洗", "tip": "中文标点与英文标点批量互换"}, {"name": "英文大小写转换", "tab": "文本处理", "group": "文本清洗", "tip": "大小写、首字母大写、大小写互换"}, {"name": "提取数字/手机号/邮箱/日期等", "tab": "文本处理", "group": "文本提取", "tip": "按内置正则从文本中提取内容"}, {"name": "自定义正则提取", "tab": "文本处理", "group": "文本提取", "tip": "例：提取括号内容可写 (\\(.*?\\))，捕获组填 1"}, {"name": "截取中间文本", "tab": "文本处理", "group": "文本提取", "tip": "按左右关键字截取中间部分"}, {"name": "批量文本替换", "tab": "文本处理", "group": "文本编辑", "tip": "普通/正则模式下，留空替换框即删除匹配内容"}, {"name": "插入文本/前后缀", "tab": "文本处理", "group": "文本编辑", "tip": "在选中文本前、后或固定位置插入内容"}, {"name": "插入序号", "tab": "文本处理", "group": "文本编辑", "tip": "在选中单元格写入自增序号（支持多种序列）"}, {"name": "单元格内换行/去换行", "tab": "文本处理", "group": "文本编辑", "tip": "按分隔符插入换行或删除换行符"}, {"name": "汉字转拼音", "tab": "文本处理", "group": "文本编辑", "tip": "将汉字转为全拼或拼音首字母"}, {"name": "高级分列（按分隔符）", "tab": "高级文本处理", "group": "分列与拆分", "tip": "将选区首列按分隔符拆分到多列"}, {"name": "整行拆分为多行", "tab": "高级文本处理", "group": "分列与拆分", "tip": "按分隔符将每行拆成多行（支持序号递增）"}, {"name": "多行合并为一行", "tab": "高级文本处理", "group": "分列与拆分", "tip": "把每列多行内容按分隔符合并成一行"}, {"name": "词频统计", "tab": "高级文本处理", "group": "查找与统计", "tip": "统计选区中字符或关键字出现次数"}, {"name": "文本查找并高亮标记", "tab": "高级文本处理", "group": "查找与统计", "tip": "查找包含关键字的单元格并填充颜色"}, {"name": "文本对比（两列找不同）", "tab": "高级文本处理", "group": "查找与统计", "tip": "对比选区前两列内容并标记差异"}, {"name": "字符上下标", "tab": "高级文本处理", "group": "格式与符号", "tip": "按关键字或化学价设置上下标格式"}, {"name": "删除指定样式文本", "tab": "高级文本处理", "group": "格式与符号", "tip": "删除包含指定字符类型的文本"}, {"name": "文本长度统计", "tab": "高级文本处理", "group": "格式与符号", "tip": "在选区右侧写入每个单元格的字符长度"}, {"name": "自动编号/录入序列", "tab": "数值录入", "group": "自动编号", "tip": "支持数字、带圈、中文、星期、天干地支、生肖、字母"}, {"name": "只保留数值（数值化）", "tab": "数值录入", "group": "数值处理", "tip": "提取单元格中的数字并转为真正的数值"}, {"name": "文本型数字转数值", "tab": "数值录入", "group": "数值处理", "tip": "把看起来是数字的文本转换为数值，可选去除单位"}, {"name": "取整与四舍五入", "tab": "数值录入", "group": "数值处理", "tip": "真正四舍五入、向上/向下取整、取整数或小数部分"}, {"name": "四则运算（批量）", "tab": "数值录入", "group": "数值处理", "tip": "对选区所有数值统一加/减/乘/除"}, {"name": "小数/分数/百分数互转", "tab": "数值录入", "group": "数值处理", "tip": "在小数、分数与百分比显示间批量转换"}, {"name": "填充空白单元格", "tab": "数值录入", "group": "填充与格式", "tip": "按向下/向右/固定值/上下均值填充空白单元格"}, {"name": "设置行高/列宽", "tab": "数值录入", "group": "填充与格式", "tip": "按固定值或倍数批量设置选区行高列宽"}, {"name": "清除0值 / 错误值 / 空字符串", "tab": "数值录入", "group": "填充与格式", "tip": "批量清空选区中的 0、错误值或空串"}, {"name": "日期规范化", "tab": "数值录入", "group": "填充与格式", "tip": "把 2026.12.26、2026年12月26日、12-26 等写法统一成 yyyy-mm-dd"}, {"name": "删除空行/空列", "tab": "编辑", "group": "批量删除", "tip": "删除选区或整表中完全空白的行或列"}, {"name": "删除重复值", "tab": "编辑", "group": "批量删除", "tip": "按整行或指定列删除重复数据（保留首条/末条/仅保留唯一）"}, {"name": "隔行/隔列删除", "tab": "编辑", "group": "批量删除", "tip": "每隔 N 行/列删除一条"}, {"name": "删除指定行/列（按条件）", "tab": "编辑", "group": "批量删除", "tip": "按关键字、0值、错误值或颜色删除整行"}, {"name": "合并相同单元格", "tab": "编辑", "group": "合并转换", "tip": "将相邻同值单元格纵向或横向合并"}, {"name": "合并且保留全部内容", "tab": "编辑", "group": "合并转换", "tip": "合并选区单元格并用分隔符拼接全部内容"}, {"name": "取消合并并拆分内容", "tab": "编辑", "group": "合并转换", "tip": "取消合并单元格并把分隔符内容填回各格"}, {"name": "行列转置", "tab": "编辑", "group": "合并转换", "tip": "将选区行列互换"}, {"name": "二维转一维", "tab": "编辑", "group": "合并转换", "tip": "把交叉二维表转换为字段/值一维表"}, {"name": "一维转二维（透视）", "tab": "编辑", "group": "合并转换", "tip": "按行字段/列字段/值字段将一维表转为二维表"}, {"name": "单元格内去重/统计", "tab": "编辑", "group": "合并转换", "tip": "对单元格内以分隔符分隔的内容去重、排序或求和"}, {"name": "插入N行 / N列", "tab": "编辑", "group": "插入与复制", "tip": "按固定数量或按关键字在下方/右侧插入行列"}, {"name": "复制选区到多个工作表", "tab": "编辑", "group": "插入与复制", "tip": "将当前选区批量复制到其他工作表"}, {"name": "定位特殊单元格", "tab": "编辑", "group": "查找定位", "tip": "定位并高亮空白、0值、公式、错误值、批注单元格"}, {"name": "提取唯一值", "tab": "数据分析", "group": "统计与去重", "tip": "提取选区或首列的唯一值并输出到新列"}, {"name": "高亮重复值 / 统计重复次数", "tab": "数据分析", "group": "统计与去重", "tip": "标记重复单元格或在右侧输出出现次数"}, {"name": "分类汇总", "tab": "数据分析", "group": "统计与去重", "tip": "按分类字段对各数值列求和/计数/平均/最大/最小"}, {"name": "多条件排序", "tab": "数据分析", "group": "统计与去重", "tip": "按最多三列组合升序/降序排序选区"}, {"name": "按颜色统计 / 条件设定颜色", "tab": "数据分析", "group": "统计与去重", "tip": "按填充色统计数量与求和，或按数值条件批量着色"}, {"name": "间隔设定颜色（隔行/隔列）", "tab": "数据分析", "group": "统计与去重", "tip": "按隔行或隔列填充底色，便于阅读"}, {"name": "未标注与空值检查", "tab": "数据分析", "group": "统计与去重", "tip": "统计每列空值与「未标注」个数，右侧生成汇总并高亮"}, {"name": "生成随机数 / 随机字符串", "tab": "数据分析", "group": "随机与抽样", "tip": "批量生成随机数、整数或自定义随机字符串"}, {"name": "随机抽取 / 随机排序", "tab": "数据分析", "group": "随机与抽样", "tip": "从选区抽取指定行数或打乱行顺序"}, {"name": "随机分摊 / 凑数", "tab": "数据分析", "group": "随机与抽样", "tip": "按总额随机分摊或凑出指定目标值"}, {"name": "两区域 / 两表对比", "tab": "数据分析", "group": "对比分析", "tip": "找出两列或两区域中的相同项与不同项"}, {"name": "计算重复次数（第几次出现）", "tab": "数据分析", "group": "对比分析", "tip": "为每行标注该值在列中是第几次出现"}, {"name": "空白单元格求和 / 单元格内求和", "tab": "数据分析", "group": "对比分析", "tip": "求和空白格视为0，或计算单元格内分隔符数字之和"}, {"name": "批量新建工作表", "tab": "工作表", "group": "工作表管理", "tip": "一次创建指定数量的工作表"}, {"name": "批量重命名工作表", "tab": "工作表", "group": "工作表管理", "tip": "按统一前缀与起始序号重命名全部或选中工作表"}, {"name": "生成工作表目录", "tab": "工作表", "group": "工作表管理", "tip": "在工作簿首页生成带跳转超链接的目录"}, {"name": "拆分工作表（按列/按行数/按关键字）", "tab": "工作表", "group": "工作表管理", "tip": "把当前表拆分为多个工作表"}, {"name": "合并当前簿所有工作表", "tab": "工作表", "group": "工作表管理", "tip": "将多个工作表数据纵向合并到新表"}, {"name": "表格瘦身 / 删除空白表", "tab": "工作表", "group": "工作表管理", "tip": "删除无内容的工作表或删除多余空行空列"}, {"name": "另存当前工作表为新文件", "tab": "工作表", "group": "工作表管理", "tip": "把当前工作表单独保存为一个 xlsx 文件"}, {"name": "备份当前工作表", "tab": "工作表", "group": "工作表管理", "tip": "复制当前工作表为带时间戳的备份表"}, {"name": "批量创建文件夹 / 文件目录", "tab": "工作表", "group": "文件与文件夹", "tip": "根据选区两列内容批量创建文件夹或生成目录表"}, {"name": "批量重命名文件", "tab": "工作表", "group": "文件与文件夹", "tip": "按选区「旧文件名 / 新文件名」两列批量重命名"}, {"name": "批量格式转换（文件夹）", "tab": "工作表", "group": "文件与文件夹", "tip": "把文件夹内 xlsx/xls/csv 批量转为指定格式"}, {"name": "汇总多个文件 / 多个工作表", "tab": "汇总拆分", "group": "汇总大师", "tip": "把指定文件夹或当前簿多表汇总到一张总表"}, {"name": "拆分工作簿（按列/关键字另存多个文件）", "tab": "汇总拆分", "group": "汇总大师", "tip": "将当前工作表按某列拆分为多个独立 xlsx 文件"}, {"name": "合并两表（按关键字 VLOOKUP）", "tab": "汇总拆分", "group": "汇总大师", "tip": "按关键字列把第二张表的列拼接到当前表"}, {"name": "聚光灯（行/列着色）", "tab": "视图", "group": "视图增强", "tip": "对当前选中单元格所在行/列填充底色，再次执行可清除"}, {"name": "关注相同值", "tab": "视图", "group": "视图增强", "tip": "高亮整表中与当前选中单元格值相同的所有单元格"}, {"name": "冻结首行 / 首列", "tab": "视图", "group": "视图增强", "tip": "冻结窗格以便在滚动时保持标题可见"}, {"name": "自动筛选 / 清除筛选", "tab": "视图", "group": "视图增强", "tip": "为选区或当前数据区域开启/关闭自动筛选"}, {"name": "隐藏/显示工作表与行列", "tab": "视图", "group": "视图增强", "tip": "批量隐藏空白表、隐藏或显示选中行列"}, {"name": "添加表格边框 / 标题样式", "tab": "视图", "group": "视图增强", "tip": "为选区快速套用网格边框或表头样式"}, {"name": "工作表导航/跳转", "tab": "视图", "group": "视图增强", "tip": "快速定位到指定工作表或单元格"}, {"name": "一键打印设置", "tab": "视图", "group": "视图增强", "tip": "A4、适宽一页、窄页边距，可选横向与重复首行标题"}, {"name": "数字转人民币大写金额（财务规范）", "tab": "财务审计", "group": "金额转换", "tip": "规范财务大写：元角分整、连续零、万/亿节、负数，可写右侧新列不覆盖原数"}, {"name": "金额大写转数字 / 乱值转数字", "tab": "财务审计", "group": "金额转换", "tip": "把规范中文大写金额还原为数值，或从混杂文本提取数字求和"}, {"name": "逐位数字转中文大写", "tab": "财务审计", "group": "金额转换", "tip": "把数字逐位替换成零壹贰叁肆伍陆柒捌玖（适合编号/票据号）"}, {"name": "整数删零 / 金额折合", "tab": "财务审计", "group": "金额转换", "tip": "删除前导零、后导零，或按汇率/单位折合"}, {"name": "价税拆分", "tab": "财务审计", "group": "金额转换", "tip": "含税金额拆出不含税金额与税额，写入右侧两列"}, {"name": "计算个人所得税（累计预扣法）", "tab": "财务审计", "group": "财务报表", "tip": "按 2019 起现行综合所得累计预扣法估算；专项附加扣除含子女教育、房贷、赡养老人等"}, {"name": "添加小计 / 合计行", "tab": "财务审计", "group": "财务报表", "tip": "按分类变化或等距插入小计行，并在末尾添加总计"}, {"name": "生成工资条", "tab": "财务审计", "group": "财务报表", "tip": "按每名员工一条的方式插入标题行并生成工资条"}, {"name": "财务数据比对（两列找差）", "tab": "财务审计", "group": "财务报表", "tip": "比对两列金额并输出差异值"}, {"name": "AI 直连（豆包 / DeepSeek / 千问）", "tab": "AI工具箱", "group": "智能辅助", "tip": "直连豆包、DeepSeek、千问，生成公式或处理选中文本"}, {"name": "图片提取文字成表格", "tab": "图片识别", "group": "图片转表格", "tip": "选择截图或照片，自动识别行列并生成 Excel 表格（可选图片、粘贴、拖拽）"}, {"name": "图片文件 → 表格（直接选文件）", "tab": "图片识别", "group": "图片转表格", "tip": "直接指定图片路径识别成表格，适合批处理或已知图片文件"}, {"name": "剪贴板截图 → 表格", "tab": "图片识别", "group": "图片转表格", "tip": "复制截图后直接一键识别成表格，无需保存图片文件"}, {"name": "图片提取文字（逐行单列）", "tab": "图片识别", "group": "图片转表格", "tip": "识别图片文字并按行写入单列，适合非表格类图片或单据备注"}, {"name": "文字差异 / 重复筛查", "tab": "文字对比", "group": "对比查重", "tip": "筛选文字不同、对比表格找出不对与重复项"}];
+var curTab='全部';
+function setTheme(orange){
+  document.body.classList.toggle('orange',orange);
+  document.getElementById('tCyan').classList.toggle('on',!orange);
+  document.getElementById('tOrange').classList.toggle('on',orange);
+  try{localStorage.setItem('asuka-theme',orange?'orange':'cyan')}catch(e){}
+}
+try{if(localStorage.getItem('asuka-theme')==='orange')setTheme(true)}catch(e){}
+var tabs=['全部'];FEATURES.forEach(function(f){if(tabs.indexOf(f.tab)<0)tabs.push(f.tab)});
+var tabsEl=document.getElementById('tabs');
+tabs.forEach(function(t){
+  var b=document.createElement('button');b.textContent=t;if(t==='全部')b.className='on';
+  b.onclick=function(){curTab=t;tabsEl.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});render()};
+  tabsEl.appendChild(b);
+});
+function render(){
+  var q=document.getElementById('q').value.trim();
+  var html='',n=0;
+  FEATURES.forEach(function(f){
+    if(curTab!=='全部'&&f.tab!==curTab)return;
+    if(q&&(f.name+f.tip+f.tab+f.group).indexOf(q)<0)return;
+    n++;html+='<div class="card feat"><div class="where">'+f.tab+' · '+f.group+'</div><h3>'+f.name+'</h3><p>'+f.tip+'</p></div>';
+  });
+  document.getElementById('list').innerHTML=html;
+  document.getElementById('empty').style.display=n?'none':'block';
+}
+document.getElementById('q').addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
